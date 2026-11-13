@@ -1,0 +1,40 @@
+The interpretation of a moving retinal image	Оптический поток	Разделение вращательной и поступательной компонент; основа модели чувствительности. Не устраняет неоднозначность глубины.
+An efficient solution to the five-point relative pose problem	Геометрия	Пяти-точечное восстановление essential matrix; визуальная опора для коррекции. Нужны калибровка и невырожденные соответствия.
+Random sample consensus: a paradigm for model fitting with applications to image analysis and automated cartography	Робастность	Отбрасывание выбросов через минимальные выборки. Систематическая ошибка вращения нарушает модель даже на правильных треках.
+Good features to track	Трекинг	Выбор устойчивых углов для локального трекера. Не гарантирует пространственную наблюдаемость направления.
+An Iterative Image Registration Technique with an Application to Stereo Vision	Трекинг	Локальная регистрация яркости лежит в основе LK. Большие смещения требуют пирамиды и контроля треков.
+Determining optical flow	Оптический поток	Вариационная постановка потока и регуляризация. Плотный поток не равнозначен корректному разделению вращения и переноса.
+Robust Real-Time Visual Odometry with a Single Camera and an IMU	Известное вращение	Гироскоп упрощает визуальную оценку движения. Близкая архитектура для сравнения с полным доверием вращению.
+2-Point-based Outlier Rejection for Camera-IMU Systems with applications to Micro Aerial Vehicles	Известное вращение	Двухточечный отбор соответствий с IMU. Основа базового класса, а не отдельная конкурирующая идея статьи.
+Trust Your IMU: Consequences of Ignoring the IMU Drift	Известное вращение	Обоснование пренебрежения дрейфом на коротком интервале и минимальные решатели. Наш вопрос: чувствительность направления при слабом поступательном сигнале.
+Fast, Robust, Continuous Monocular Egomotion Computation	Оптический поток	Робастная оценка движения по непрерывной модели. Полезна для анализа ошибок потока; отдельная реализация не включена в измеренную таблицу.
+Nonlinear ego-motion estimation from optical flow for online control of a quadrotor UAV	Оптический поток	Оценка движения по потоку для управления. Близка по выходной величине, но использует другую модель и динамику.
+Direct Visual-Inertial Ego-Motion Estimation via Iterated Extended Kalman Filter	Прямое движение	Прямая визуально-инерциальная оценка движения без стандартного полного SLAM. Возможный внешний ориентир после воспроизведения кода.
+FAITH: Fast iterative half-plane focus of expansion estimation using event-based optic flow	FOE	Оценка фокуса расширения по событийным данным. Полезна для геометрии направления; сенсор отличается от кадровой камеры.
+A Multi-State Constraint Kalman Filter for Vision-aided Inertial Navigation	VIO	Фильтрация с ограничениями от нескольких состояний. Даёт полноценную навигацию, требует более богатого состояния.
+Keyframe-Based Visual-Inertial Odometry Using Nonlinear Optimization	VIO	Совместная нелинейная оценка по ключевым кадрам. Сильный системный подход; вычислительная задача шире оценки направления.
+On-Manifold Preintegration for Real-Time Visual-Inertial Odometry	VIO	Предынтегрирование IMU с учётом поправок смещения. Показывает, что коррекция bias сама по себе давно известна.
+VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator	VIO	Монокулярная VIO с инициализацией и оценкой смещений. Нужна полноценная калибровка и акселерометр.
+OpenVINS: A Research Platform for Visual-Inertial Estimation	VIO	Открытая платформа фильтрационной VIO. Возможный системный baseline, пока численно не сравнивался.
+Robocentric visual-inertial odometry	VIO	Оценка в локальной системе координат. Полезна для обсуждения выбора системы тела и наблюдаемости.
+ROVIO: Robust Visual Inertial Odometry Using a Direct EKF-Based Approach	VIO	Прямой EKF с визуальными патчами. Альтернатива геометрическим трекам, с иной моделью состояния.
+ORB-SLAM: A Versatile and Accurate Monocular SLAM System	SLAM	Ключевые точки и карта для монокулярной локализации. Внешний контекст, метрический масштаб из одной камеры не наблюдаем.
+ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras	SLAM	Унифицированная визуальная система. Для нашего вопроса важен визуальный путь без фиксированного IMU-вращения.
+ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial, and Multimap SLAM	SLAM	Визуально-инерциальный SLAM с картами. Более широкая задача, не доказанный конкурент по времени на нашей платформе.
+Direct Sparse Odometry	Одометрия	Прямая оптимизация фотометрической ошибки. Полезна как альтернативный источник визуальной геометрии.
+SVO: Fast Semi-Direct Monocular Visual Odometry	Одометрия	Полупрямой метод для быстрого движения камеры. Сопоставим по требованиям к вычислениям, но оценивает траекторию.
+LSD-SLAM: Large-Scale Direct Monocular SLAM	SLAM	Прямой SLAM с полуплотной геометрией. Служит контекстом ограничений монокулярного масштаба.
+USAC: A Universal Framework for Random Sample Consensus	Робастность	Общая архитектура робастного оценивания. В коде используется USAC_DEFAULT, это не название отдельной физической модели.
+MAGSAC: Marginalizing Sample Consensus	Робастность	Маргинализация масштаба шума при оценке модели. Возможная замена отбора, не устраняет смещение IMU автоматически.
+MAGSAC++, a Fast, Reliable and Accurate Robust Estimator	Робастность	Ускоренное робастное оценивание. Не следует приписывать его свойства конфигурации USAC_DEFAULT без проверки реализации.
+Locally Optimized RANSAC	Робастность	Локальное уточнение гипотез. Объясняет пользу повторной оценки по инлаерам.
+Matching with PROSAC - Progressive Sample Consensus	Робастность	Порядок выборок использует качество соответствий. Возможная оптимизация отбора, не центральный вклад.
+Two-View Geometry Estimation Unaffected by a Dominant Plane	Вырождения	Проблема доминирующей плоскости при оценке двухвидовой геометрии. Обосновывает отдельную проверку вырожденных сцен.
+A flexible new technique for camera calibration	Калибровка	Калибровка камеры по плоскому шаблону. Ошибка intrinsics может имитировать проблему гироскопа.
+Unified Temporal and Spatial Calibration for Multi-Sensor Systems	Калибровка	Совместная пространственная и временная калибровка. Необходима для отделения bias от рассинхронизации.
+Observability-based Rules for Designing Consistent EKF SLAM Estimators	Наблюдаемость	Связь ненаблюдаемых направлений и согласованности фильтра. Предупреждает против излишней уверенности в слабой геометрии.
+Nonlinear Complementary Filters on the Special Orthogonal Group	SO(3)	Коррекция ориентации на группе вращений. Теоретический контекст, но не доказательство сходимости нашего эвристического обновления.
+Mid-Air: A Multi-Modal Dataset for Extremely Low Altitude Drone Flights	Данные	Синтетические полёты с эталонной геометрией. Подходит для внесения контролируемого bias, не заменяет натурную валидацию.
+The EuRoC micro aerial vehicle datasets	Данные	Реальные синхронизированные визуально-инерциальные записи. Следующая внешняя проверка после калибровки и адаптации загрузчика.
+The TUM VI Benchmark for Evaluating Visual-Inertial Odometry	Данные	Набор для оценки VIO с калибровкой. Полезен для проверки переноса за пределы Mid-Air.
+A Tutorial on Quantitative Trajectory Evaluation for Visual(-Inertial) Odometry	Оценка	Принципы воспроизводимой оценки движения. Для направления используем угловую ошибку, а не ATE траектории.

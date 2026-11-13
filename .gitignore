@@ -176,3 +176,13 @@ cython_debug/
 # experiment outputs derived from non-public recordings
 code/results/dump_*.csv
 code/results/.effective_config.json
+
+# LaTeX build products and visual QA previews
+*.aux
+*.bbl
+*.blg
+*.nav
+*.snm
+*.out
+*.toc
+tmp/

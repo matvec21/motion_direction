@@ -1,65 +1,43 @@
-# Code
+# Эксперименты текущей статьи
 
-Source code for the paper: the experiment (vision-only estimator and the filter run on the same frames), the metrics, and the figures. Computation and plotting are separate: the experiment writes numbers to `results/`, the figures are drawn from those files.
+## Быстрый воспроизводимый пакет
 
-## Layout
+Из корня репозитория:
 
-```
-configs/
-  experiment.json      # paths to the video and telemetry, windows, filter parameters
-  foe_pose.json        # parameters of the vision-only estimator (640 px, frame gap 15)
-  foe_pose_gap5_1200px.json  # the later onboard configuration (1200 px, frame gap 5), not used for the results
-  calibration_data_full.npz  # camera intrinsics
-motion_direction/
-  foe_pose.py          # vision-only estimator: tracks, essential matrix, smoothing
-  fusion.py            # complementary filter on the unit sphere (gyroscope, accelerometer, vision)
-  attitude_log.py      # attitude and angular rates from the telemetry CSV
-  metrics.py           # delay (zero-phase reference) and jitter
-run_experiment.py      # main entry point: numbers and figures with one command
-make_main_figure.py    # main figure, reads results/dump_*.csv
-tests/                 # unit tests of the metrics (synthetic delay of known size)
-results/               # metrics_*.json (tracked), dump_*.csv (generated)
+```powershell
+python code/run_quick.py
+python -m pytest -q code/tests
 ```
 
-## Installation
+Нужны Python, numpy, opencv-python, pandas, matplotlib и pytest. `quick_experiment.py` считает 600 оценок существующим решателем на случайных 3D-точках. `learning_curve.py` считает адаптацию на 10 потоках, сохраняя точки обучения и независимой проверки раздельно. `plot_quick.py` читает CSV/JSON и строит изображения, не запускает оцениватель. Главный `run_quick.py` вызывает эти модули последовательно.
 
-Clone the repo:
-```bash
-git clone https://github.com/matvec21/motion_direction.git
-cd motion_direction/code
+Числа: `results/quick/`. Иллюстрации: `../paper/figures/`. В `manifest.json` указаны версии библиотек, seed-протокол и SHA256 решателя/архивной сводки. Для копирования исходной сводки нужен соседний `../speedcode20/vio_hybrid/results/midair_summary.json`; её локальная копия уже включена в результаты.
+
+## Полный прогон Mid-Air
+
+Существующий `bias_experiment.py` сохраняет кадровые CSV для 26 конфигураций: 15 вариантов амплитуды, 3 оси, 6 окон, 2 визуальных контроля. Пример:
+
+```powershell
+python code/bias_experiment.py --midair E:/midair --out code/results/bias --jobs 4
 ```
 
-Install dependencies:
-```bash
-pip install -r requirements.txt
+**Этот запуск в текущей работе не выполнялся.** Проверяйте `--runs` и `--trajectories` перед длительным запуском. Скрипт пропускает существующие CSV; при изменении кода или параметров используйте новую выходную папку. Прогоны для измерения скорости на Pi должны выполняться последовательно с контролем температуры. Анализатор `analyze_bias.py`, упоминаемый в исходной документации скрипта, пока отсутствует. Нельзя считать эту команду готовым полным протоколом cross-validation: сетку и разбиения нужно добавить по статье.
+
+## Сборка документов
+
+```powershell
+cd paper
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+cd ../slides
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error one_slide.tex
 ```
 
-## Usage
+Статья сохраняет исходный шаблон NeurIPS. Слайды — редактируемый LaTeX Beamer, как в исходном репозитории. `build_bibliography.py` собирает краткий обзор и BibTeX из курируемых записей. `fetch_literature.py` — отдельная попытка сверки Crossref, её ответы не являются источником численных результатов.
 
-The video and the telemetry are not part of the repository. Set their paths in `configs/experiment.json` (`video`, `telemetry`; the telemetry CSV must contain the column `video_t_s`, the time of each row on the video clock).
+## Ограничения
 
-Run both windows and draw the figures:
-```bash
-python run_experiment.py
-```
-
-Only one window, numbers only:
-```bash
-python run_experiment.py --window tuning --no-figures
-```
-
-Redraw the main figure from a saved dump without rerunning the experiment:
-```bash
-python make_main_figure.py results/dump_tuning.csv -o ../slides/figs/main_figure.pdf
-```
-
-Run the tests:
-```bash
-python -m pytest tests
-```
-
-## Notes
-
-- The estimator and the filter use the video clock instead of the wall clock, so the result does not depend on the speed of the run.
-- The first frames, before the estimator produces its first non-zero output, are excluded from the delay and jitter.
-- The filter parameters were tuned on the window `tuning`; the window `validation` was not used for tuning.
+Архивные Mid-Air числа условны на валидности каждого метода, а кадровых Mid-Air CSV здесь нет. Нужен пересчёт на общих кадрах. Синтетика не включает реалистичный трекинг, динамические объекты, rolling shutter или натурную вибрацию. Кривая адаптации использует тестовые настройки и точки без пиксельного шума. Исторический эксперимент по задержке находится в `archive/delay_filter/` и не обосновывает новую статью.

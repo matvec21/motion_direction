@@ -1,0 +1,1442 @@
+[
+  {
+    "query": "The interpretation of a moving retinal image",
+    "group": "Оптический поток",
+    "note": "Разделение вращательной и поступательной компонент; основа модели чувствительности. Не устраняет неоднозначность глубины.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "An efficient solution to the five-point relative pose problem",
+    "group": "Геометрия",
+    "note": "Пяти-точечное восстановление essential matrix; визуальная опора для коррекции. Нужны калибровка и невырожденные соответствия.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Random sample consensus: a paradigm for model fitting with applications to image analysis and automated cartography",
+    "group": "Робастность",
+    "note": "Отбрасывание выбросов через минимальные выборки. Систематическая ошибка вращения нарушает модель даже на правильных треках.",
+    "match_score": 1.0,
+    "metadata": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            13
+          ]
+        ],
+        "date-time": "2026-11-13T02:43:14Z",
+        "timestamp": 1794537794203,
+        "version": "4.9.1"
+      },
+      "reference-count": 12,
+      "publisher": "Elsevier",
+      "isbn-type": [
+        {
+          "value": "9780080515816",
+          "type": "print"
+        }
+      ],
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                1987,
+                1,
+                1
+              ]
+            ],
+            "date-time": "1987-01-01T00:00:00Z",
+            "timestamp": 536457600000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            1987
+          ]
+        ]
+      },
+      "DOI": "10.1016/b978-0-08-051581-6.50070-2",
+      "type": "book-chapter",
+      "created": {
+        "date-parts": [
+          [
+            2014,
+            6,
+            29
+          ]
+        ],
+        "date-time": "2014-06-29T18:57:26Z",
+        "timestamp": 1404068246000
+      },
+      "page": "726-740",
+      "source": "Crossref",
+      "is-referenced-by-count": 522,
+      "title": [
+        "Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography"
+      ],
+      "prefix": "10.1016",
+      "author": [
+        {
+          "given": "Martin A.",
+          "family": "Fischler",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Robert C.",
+          "family": "Bolles",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "78",
+      "reference": [
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib1",
+          "unstructured": "Bolles, R.C., Quam, L.H., Fischler, M.A., and Wolf, H.C. The SRI road expert: Image to database correspondence. In Proc. Image Understanding Workshop, Pittsburgh, Pennsylvania, Nov., 1978."
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib2",
+          "first-page": "415",
+          "volume": "Vol 1",
+          "author": "Chrystal",
+          "year": "1964"
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib3",
+          "series-title": "Bull. Aerial Photogrammetry",
+          "first-page": "15",
+          "article-title": "Revised geometry of the aerial photograph",
+          "author": "Church",
+          "year": "1945"
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib4",
+          "series-title": "Elementary Numerical Analysis",
+          "author": "Conte",
+          "year": "1965"
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib5",
+          "series-title": "Algebraic Equations",
+          "author": "Dehn",
+          "year": "1960"
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib6",
+          "series-title": "Pattern Classification and Scene Analysis",
+          "author": "Duda",
+          "year": "1973"
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib7",
+          "series-title": "Least-squares stereo-camera calibration",
+          "author": "Gennery",
+          "year": "1975"
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib8",
+          "unstructured": "Keller, M. and Tewinkel, G.C. Space resection in photogrammetry. ESSA Tech. Rept C&GS 32, 1966, U.S. Coast and Geodetic Survey."
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib9",
+          "series-title": "Mathematical Elements for Computer Graphics",
+          "author": "Rogers",
+          "year": "1976"
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib10",
+          "doi-asserted-by": "crossref",
+          "first-page": "63",
+          "DOI": "10.1109/MSPEC.1970.5213471",
+          "article-title": "Least-squares estimation: from Gauss to Kalman",
+          "author": "Sorensen",
+          "year": "1970",
+          "journal-title": "IEEE Spectrum"
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib11",
+          "series-title": "Elements of Photogrammetry",
+          "author": "Wolf",
+          "year": "1974"
+        },
+        {
+          "key": "10.1016/B978-0-08-051581-6.50070-2_bib12",
+          "series-title": "Introduction to Projective Geometry",
+          "author": "Wylie",
+          "year": "1970"
+        }
+      ],
+      "container-title": [
+        "Readings in Computer Vision"
+      ],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:B9780080515816500702?httpAccept=text/xml",
+          "content-type": "text/xml",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:B9780080515816500702?httpAccept=text/plain",
+          "content-type": "text/plain",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2018,
+            10,
+            2
+          ]
+        ],
+        "date-time": "2018-10-02T18:52:44Z",
+        "timestamp": 1538506364000
+      },
+      "score": 61.215084,
+      "resource": {
+        "primary": {
+          "URL": "https://linkinghub.elsevier.com/retrieve/pii/B9780080515816500702"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            1987
+          ]
+        ]
+      },
+      "ISBN": [
+        "9780080515816"
+      ],
+      "references-count": 12,
+      "URL": "https://doi.org/10.1016/b978-0-08-051581-6.50070-2",
+      "published": {
+        "date-parts": [
+          [
+            1987
+          ]
+        ]
+      }
+    },
+    "source": "https://api.crossref.org/works?rows=3&query.title=Random%20sample%20consensus%3A%20a%20paradigm%20for%20model%20fitting%20with%20applications%20to%20image%20analysis%20and%20automated%20cartography"
+  },
+  {
+    "query": "Good features to track",
+    "group": "Трекинг",
+    "note": "Выбор устойчивых углов для локального трекера. Не гарантирует пространственную наблюдаемость направления.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "An Iterative Image Registration Technique with an Application to Stereo Vision",
+    "group": "Трекинг",
+    "note": "Локальная регистрация яркости лежит в основе LK. Большие смещения требуют пирамиды и контроля треков.",
+    "match_score": 0.6814814814814815,
+    "metadata": {
+      "indexed": {
+        "date-parts": [
+          [
+            2025,
+            7,
+            1
+          ]
+        ],
+        "date-time": "2025-07-01T05:46:16Z",
+        "timestamp": 1751348776438
+      },
+      "reference-count": 16,
+      "publisher": "Wiley",
+      "issue": "12",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2007,
+                3,
+                22
+              ]
+            ],
+            "date-time": "2007-03-22T00:00:00Z",
+            "timestamp": 1174521600000
+          },
+          "content-version": "vor",
+          "delay-in-days": 6289,
+          "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Systems &amp; Computers in Japan"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            1990,
+            1
+          ]
+        ]
+      },
+      "abstract": "<jats:title>Abstract</jats:title><jats:p>For registration between images, algorithms of point correspondence searching type and deformation field analyzing type have been proposed in the past. The former had a problem of increasing processing quantity and the latter had a problem of assuming small displacement or deformation. This paper proposes a cooperative image registration technique which absorbs finite displacement and nonrigid body deformation by iteratively applying affine transformations from coarse to fine for binary images expressed by sets of loci vectors of characteristic points. The process consists of four steps: (1) for each characteristic point of a reference image, a local affine transformation (LAT) weighted by Gaussian window functions is applied; (2) based on the least‐squares method, LAT is optimized for each characteristic point of the reference image so that overlapping for a group of characteristic points of input images becomes best; (3) optimized LAT is applied for each characteristic point of the reference image and deformed reference image is generated; (4) iterating steps (1) through (3) while gradually decreasing the spreads of the Gaussian window functions, when the deformed image coincides with the input image, displacement between images is determined. We have applied this method to binary character images including large deformation and random‐dot stereograms and obtained good results. Also, we evaluated the processing quantity by this method and showed that extension to gray scale images is easily formulated.</jats:p>",
+      "DOI": "10.1002/scj.4690211209",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2007,
+            7,
+            7
+          ]
+        ],
+        "date-time": "2007-07-07T19:13:01Z",
+        "timestamp": 1183835581000
+      },
+      "page": "78-89",
+      "source": "Crossref",
+      "is-referenced-by-count": 4,
+      "title": [
+        "An iterative image registration technique using local affine transformation"
+      ],
+      "prefix": "10.1002",
+      "volume": "21",
+      "author": [
+        {
+          "given": "Toru",
+          "family": "Wakahara",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "member": "311",
+      "published-online": {
+        "date-parts": [
+          [
+            2007,
+            3,
+            22
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "e_1_2_1_2_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TPAMI.1979.4766876"
+        },
+        {
+          "key": "e_1_2_1_3_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1098/rspb.1979.0029"
+        },
+        {
+          "key": "e_1_2_1_4_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/0031-3203(80)90067-9"
+        },
+        {
+          "issue": "9",
+          "key": "e_1_2_1_5_2",
+          "first-page": "1167",
+          "article-title": "Recognition of handprinted KANJI by relaxation matching",
+          "volume": "65",
+          "author": "Yamamoto Kazuhiko",
+          "year": "1982",
+          "journal-title": "Trans. I. E. C. E., Japan"
+        },
+        {
+          "key": "e_1_2_1_6_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/362588.362594"
+        },
+        {
+          "key": "e_1_2_1_7_2",
+          "article-title": "Handwritten character recognition based on rubber string matching. Papers of Technical Group on Pattern Recognition and Learning",
+          "volume": "74",
+          "author": "Sakoe Hiroaki",
+          "year": "1974",
+          "journal-title": "I. E. C. E., Japan"
+        },
+        {
+          "issue": "4",
+          "key": "e_1_2_1_8_2",
+          "first-page": "678",
+          "article-title": "Recognition of echocardiogram by dynamic programming matching method",
+          "volume": "71",
+          "author": "Yamada Hiromitsu",
+          "year": "1988",
+          "journal-title": "Trans. I. E. I. C. E., Japan"
+        },
+        {
+          "key": "e_1_2_1_9_2",
+          "volume-title": "Model‐Based Image Matching using Location",
+          "author": "Baird H. S.",
+          "year": "1985"
+        },
+        {
+          "issue": "2",
+          "key": "e_1_2_1_10_2",
+          "first-page": "218",
+          "article-title": "A point pattern matching algorithm.",
+          "volume": "72",
+          "author": "Umeyama Shinji",
+          "year": "1989",
+          "journal-title": "Trans. I. E. I. C. E., Japan"
+        },
+        {
+          "key": "e_1_2_1_11_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/0004-3702(81)90024-2"
+        },
+        {
+          "key": "e_1_2_1_12_2",
+          "unstructured": "B. D.LucasandT.Kanade.An interactive image registration technique with an application to stereo vision. Proc. 7th Int. Joint Conf. Artif. Intell. pp.674–679(1981)."
+        },
+        {
+          "key": "e_1_2_1_13_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.9746/sicetr1965.22.1330"
+        },
+        {
+          "key": "e_1_2_1_14_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/0031-3203(73)90042-3"
+        },
+        {
+          "key": "e_1_2_1_15_2",
+          "unstructured": "MasahikoShizawa.A shape matching method using elastic body model. Technical Report of IPSJ CV53‐1 (1988)."
+        },
+        {
+          "key": "e_1_2_1_16_2",
+          "unstructured": "D. J.Burr.A dynamic model for image registration. Proc. Pattern Recog. Image Processing pp.17–24(1979)."
+        },
+        {
+          "issue": "2",
+          "key": "e_1_2_1_17_2",
+          "first-page": "379",
+          "article-title": "Online handwritten character recognition using local affine transformation",
+          "volume": "71",
+          "author": "Wakahara Toru",
+          "year": "1988",
+          "journal-title": "Trans. I. E. I. C. E., Japan"
+        }
+      ],
+      "container-title": [
+        "Systems and Computers in Japan"
+      ],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fscj.4690211209",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/scj.4690211209",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            22
+          ]
+        ],
+        "date-time": "2023-10-22T11:02:14Z",
+        "timestamp": 1697972534000
+      },
+      "score": 29.564228,
+      "resource": {
+        "primary": {
+          "URL": "https://onlinelibrary.wiley.com/doi/10.1002/scj.4690211209"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            1990,
+            1
+          ]
+        ]
+      },
+      "references-count": 16,
+      "journal-issue": {
+        "issue": "12",
+        "published-print": {
+          "date-parts": [
+            [
+              1990,
+              1
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "10.1002/scj.4690211209"
+      ],
+      "URL": "https://doi.org/10.1002/scj.4690211209",
+      "archive": [
+        "Portico"
+      ],
+      "ISSN": [
+        "0882-1666",
+        "1520-684X"
+      ],
+      "issn-type": [
+        {
+          "value": "0882-1666",
+          "type": "print"
+        },
+        {
+          "value": "1520-684X",
+          "type": "electronic"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            1990,
+            1
+          ]
+        ]
+      }
+    },
+    "source": "https://api.crossref.org/works?rows=3&query.title=An%20Iterative%20Image%20Registration%20Technique%20with%20an%20Application%20to%20Stereo%20Vision"
+  },
+  {
+    "query": "Determining optical flow",
+    "group": "Оптический поток",
+    "note": "Вариационная постановка потока и регуляризация. Плотный поток не равнозначен корректному разделению вращения и переноса.",
+    "match_score": 1.0,
+    "metadata": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            12
+          ]
+        ],
+        "date-time": "2026-11-12T14:50:43Z",
+        "timestamp": 1794495043955,
+        "version": "4.9.1"
+      },
+      "reference-count": 34,
+      "publisher": "Elsevier BV",
+      "issue": "1-3",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                1981,
+                8,
+                1
+              ]
+            ],
+            "date-time": "1981-08-01T00:00:00Z",
+            "timestamp": 365472000000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Artificial Intelligence"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            1981,
+            8
+          ]
+        ]
+      },
+      "DOI": "10.1016/0004-3702(81)90024-2",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2003,
+            3,
+            14
+          ]
+        ],
+        "date-time": "2003-03-14T08:02:52Z",
+        "timestamp": 1047628972000
+      },
+      "page": "185-203",
+      "source": "Crossref",
+      "is-referenced-by-count": 9572,
+      "title": [
+        "Determining optical flow"
+      ],
+      "prefix": "10.1016",
+      "volume": "17",
+      "author": [
+        {
+          "given": "Berthold K.P.",
+          "family": "Horn",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Brian G.",
+          "family": "Schunck",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "78",
+      "reference": [
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB1",
+          "author": "Ames",
+          "year": "1977"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB2",
+          "series-title": "Proc. of the ARPA Image Understanding Workshop",
+          "first-page": "69",
+          "article-title": "Motion detection and analysis",
+          "author": "Batali",
+          "year": "1979"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB3",
+          "series-title": "Proc. of the Third AISB Conference",
+          "first-page": "93",
+          "article-title": "Determining the orientation of surfaces from optical flow",
+          "author": "Clocksin",
+          "year": "1978"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB4",
+          "author": "Conte",
+          "year": "1965"
+        },
+        {
+          "issue": "4",
+          "key": "10.1016/0004-3702(81)90024-2_BIB5",
+          "doi-asserted-by": "crossref",
+          "first-page": "301",
+          "DOI": "10.1016/0146-664X(79)90097-2",
+          "article-title": "Velocity determination in scenes containing several moving objects",
+          "volume": "9",
+          "author": "Fennema",
+          "year": "1979",
+          "journal-title": "Computer Graphics and Image Processing"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB6",
+          "author": "Gibson",
+          "year": "1950"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB7",
+          "author": "Gibson",
+          "year": "1966"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB8",
+          "doi-asserted-by": "crossref",
+          "first-page": "161",
+          "DOI": "10.1111/j.1467-9450.1977.tb00272.x",
+          "article-title": "On the analysis of change in the optic array",
+          "volume": "18",
+          "author": "Gibson",
+          "year": "1977",
+          "journal-title": "Scandinavian J. Psychol."
+        },
+        {
+          "issue": "5",
+          "key": "10.1016/0004-3702(81)90024-2_BIB9",
+          "doi-asserted-by": "crossref",
+          "first-page": "551",
+          "DOI": "10.1109/T-C.1971.223289",
+          "article-title": "Local properties of binary images in two dimensions",
+          "volume": "20",
+          "author": "Gray",
+          "year": "1971",
+          "journal-title": "IEEE Trans. on Computers"
+        },
+        {
+          "issue": "1",
+          "key": "10.1016/0004-3702(81)90024-2_BIB10",
+          "doi-asserted-by": "crossref",
+          "first-page": "60",
+          "DOI": "10.1364/JOSA.70.000060",
+          "article-title": "Visual stability and space perception in monocular vision: Mathematical model",
+          "volume": "70",
+          "author": "Hadani",
+          "year": "1980",
+          "journal-title": "J. Optical Soc. Am."
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB11",
+          "author": "Hamming",
+          "year": "1962"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB12",
+          "author": "Hildebrand",
+          "year": "1952"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB13",
+          "author": "Hildebrand",
+          "year": "1956"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB14",
+          "first-page": "14",
+          "article-title": "Hill shading and the reflectance map",
+          "volume": "69(1)",
+          "author": "Horn",
+          "year": "1979"
+        },
+        {
+          "issue": "1",
+          "key": "10.1016/0004-3702(81)90024-2_BIB15",
+          "doi-asserted-by": "crossref",
+          "first-page": "13",
+          "DOI": "10.1016/0146-664X(79)90074-1",
+          "article-title": "Segmentation through the detection of changes due to motion",
+          "volume": "11",
+          "author": "Jain",
+          "year": "1979",
+          "journal-title": "Computer Graphics and Image Processing"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB16",
+          "series-title": "Proc. of the 5th Int. Joint Conf. on Artificial Intelligence",
+          "first-page": "612",
+          "article-title": "Separating non-stationary from stationary scene components in a sequence of real world TV-images",
+          "author": "Jain",
+          "year": "1977"
+        },
+        {
+          "issue": "2",
+          "key": "10.1016/0004-3702(81)90024-2_BIB17",
+          "doi-asserted-by": "crossref",
+          "first-page": "206",
+          "DOI": "10.1109/TPAMI.1979.4766907",
+          "article-title": "On the analysis of accumulative difference pictures from image sequences of real world scenes",
+          "volume": "1",
+          "author": "Jain",
+          "year": "1979",
+          "journal-title": "IEEE Trans. on Pattern Analysis and Machine Intelligence"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB18",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Koenderink, J.J. and van Doorn, A.J., Invariant properties of the motion parallax field due to the movement of rigid bodies relative to an observer. Optica Acta22(9) 773–791.",
+          "DOI": "10.1080/713819112"
+        },
+        {
+          "issue": "79",
+          "key": "10.1016/0004-3702(81)90024-2_BIB19",
+          "doi-asserted-by": "crossref",
+          "first-page": "79",
+          "DOI": "10.1007/BF00307859",
+          "article-title": "Visual perception of rigidity of solid shape",
+          "volume": "3",
+          "author": "Koenderink",
+          "year": "1976",
+          "journal-title": "J. Math. Biol."
+        },
+        {
+          "issue": "4",
+          "key": "10.1016/0004-3702(81)90024-2_BIB20",
+          "doi-asserted-by": "crossref",
+          "first-page": "311",
+          "DOI": "10.1016/0146-664X(75)90001-5",
+          "article-title": "Estimating the velocity of moving images in television signals",
+          "volume": "4",
+          "author": "Limb",
+          "year": "1975",
+          "journal-title": "Computer Graphics and Image Processing"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB21",
+          "first-page": "385",
+          "article-title": "The interpretation of moving retinal image",
+          "volume": "208",
+          "author": "Longuet-Higgins",
+          "year": "1980"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB22",
+          "article-title": "Directional selectivity and its use in early visual processing",
+          "author": "Marr",
+          "year": "1979"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB23",
+          "first-page": "930",
+          "article-title": "The processing of hexagonally sampled two-dimensional signals",
+          "volume": "67",
+          "author": "Mersereau",
+          "year": "1979"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB24",
+          "author": "Milne",
+          "year": "1953"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB25",
+          "series-title": "Proc. of the 5th Int. Joint Conf. on Artificial Intelligence",
+          "first-page": "626",
+          "article-title": "Analyzing sequences of TV-frames",
+          "author": "Nagel",
+          "year": "1977"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB26",
+          "series-title": "Proc. of the 4th Int. Joint Conf. on Pattern Recognition",
+          "article-title": "Analysis techniques for image sequences",
+          "author": "Nagel",
+          "year": "1978"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB27",
+          "doi-asserted-by": "crossref",
+          "first-page": "63",
+          "DOI": "10.1068/p030063",
+          "article-title": "Optical velocity patterns, velocity-sensitive neurons and space perception",
+          "volume": "3",
+          "author": "Nakayama",
+          "year": "1974",
+          "journal-title": "Perception"
+        },
+        {
+          "issue": "3",
+          "key": "10.1016/0004-3702(81)90024-2_BIB28",
+          "doi-asserted-by": "crossref",
+          "first-page": "631",
+          "DOI": "10.1002/j.1538-7305.1979.tb02238.x",
+          "article-title": "Motion-compensated television coding: Part I",
+          "volume": "58",
+          "author": "Netravali",
+          "year": "1979",
+          "journal-title": "The Bell System Tech. J."
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB29",
+          "article-title": "Computing egomotion and surface slant from optical flow",
+          "author": "Prazdny",
+          "year": "1979"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB30",
+          "doi-asserted-by": "crossref",
+          "first-page": "87",
+          "DOI": "10.1007/BF00361077",
+          "article-title": "Egomotion and relative depth map from optical flow",
+          "volume": "36",
+          "author": "Prazdny",
+          "year": "1980",
+          "journal-title": "Biol. Cybernet."
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB31",
+          "series-title": "The information in optical flows",
+          "author": "Prazdny",
+          "year": "1980"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB32",
+          "author": "Richtmyer",
+          "year": "1957"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB33",
+          "author": "Russell",
+          "year": "1976"
+        },
+        {
+          "key": "10.1016/0004-3702(81)90024-2_BIB34",
+          "author": "Yourgau",
+          "year": "1968"
+        }
+      ],
+      "container-title": [
+        "Artificial Intelligence"
+      ],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:0004370281900242?httpAccept=text/xml",
+          "content-type": "text/xml",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:0004370281900242?httpAccept=text/plain",
+          "content-type": "text/plain",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2020,
+            3,
+            17
+          ]
+        ],
+        "date-time": "2020-03-17T18:40:45Z",
+        "timestamp": 1584470445000
+      },
+      "score": 25.323193,
+      "resource": {
+        "primary": {
+          "URL": "https://linkinghub.elsevier.com/retrieve/pii/0004370281900242"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            1981,
+            8
+          ]
+        ]
+      },
+      "references-count": 34,
+      "journal-issue": {
+        "issue": "1-3",
+        "published-print": {
+          "date-parts": [
+            [
+              1981,
+              8
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "0004370281900242"
+      ],
+      "URL": "https://doi.org/10.1016/0004-3702(81)90024-2",
+      "ISSN": [
+        "0004-3702"
+      ],
+      "issn-type": [
+        {
+          "value": "0004-3702",
+          "type": "print"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            1981,
+            8
+          ]
+        ]
+      }
+    },
+    "source": "https://api.crossref.org/works?rows=3&query.title=Determining%20optical%20flow"
+  },
+  {
+    "query": "Robust Real-Time Visual Odometry with a Single Camera and an IMU",
+    "group": "Известное вращение",
+    "note": "Гироскоп упрощает визуальную оценку движения. Близкая архитектура для сравнения с полным доверием вращению.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "2-Point-based Outlier Rejection for Camera-IMU Systems with applications to Micro Aerial Vehicles",
+    "group": "Известное вращение",
+    "note": "Двухточечный отбор соответствий с IMU. Основа базового класса, а не отдельная конкурирующая идея статьи.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Trust Your IMU: Consequences of Ignoring the IMU Drift",
+    "group": "Известное вращение",
+    "note": "Обоснование пренебрежения дрейфом на коротком интервале и минимальные решатели. Наш вопрос: чувствительность направления при слабом поступательном сигнале.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Fast, Robust, Continuous Monocular Egomotion Computation",
+    "group": "Оптический поток",
+    "note": "Робастная оценка движения по непрерывной модели. Полезна для анализа ошибок потока; отдельная реализация не включена в измеренную таблицу.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Nonlinear ego-motion estimation from optical flow for online control of a quadrotor UAV",
+    "group": "Оптический поток",
+    "note": "Оценка движения по потоку для управления. Близка по выходной величине, но использует другую модель и динамику.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Direct Visual-Inertial Ego-Motion Estimation via Iterated Extended Kalman Filter",
+    "group": "Прямое движение",
+    "note": "Прямая визуально-инерциальная оценка движения без стандартного полного SLAM. Возможный внешний ориентир после воспроизведения кода.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "FAITH: Fast iterative half-plane focus of expansion estimation using event-based optic flow",
+    "group": "FOE",
+    "note": "Оценка фокуса расширения по событийным данным. Полезна для геометрии направления; сенсор отличается от кадровой камеры.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "A Multi-State Constraint Kalman Filter for Vision-aided Inertial Navigation",
+    "group": "VIO",
+    "note": "Фильтрация с ограничениями от нескольких состояний. Даёт полноценную навигацию, требует более богатого состояния.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Keyframe-Based Visual-Inertial Odometry Using Nonlinear Optimization",
+    "group": "VIO",
+    "note": "Совместная нелинейная оценка по ключевым кадрам. Сильный системный подход; вычислительная задача шире оценки направления.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "On-Manifold Preintegration for Real-Time Visual-Inertial Odometry",
+    "group": "VIO",
+    "note": "Предынтегрирование IMU с учётом поправок смещения. Показывает, что коррекция bias сама по себе давно известна.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator",
+    "group": "VIO",
+    "note": "Монокулярная VIO с инициализацией и оценкой смещений. Нужна полноценная калибровка и акселерометр.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "OpenVINS: A Research Platform for Visual-Inertial Estimation",
+    "group": "VIO",
+    "note": "Открытая платформа фильтрационной VIO. Возможный системный baseline, пока численно не сравнивался.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Robocentric visual-inertial odometry",
+    "group": "VIO",
+    "note": "Оценка в локальной системе координат. Полезна для обсуждения выбора системы тела и наблюдаемости.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "ROVIO: Robust Visual Inertial Odometry Using a Direct EKF-Based Approach",
+    "group": "VIO",
+    "note": "Прямой EKF с визуальными патчами. Альтернатива геометрическим трекам, с иной моделью состояния.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "ORB-SLAM: A Versatile and Accurate Monocular SLAM System",
+    "group": "SLAM",
+    "note": "Ключевые точки и карта для монокулярной локализации. Внешний контекст, метрический масштаб из одной камеры не наблюдаем.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras",
+    "group": "SLAM",
+    "note": "Унифицированная визуальная система. Для нашего вопроса важен визуальный путь без фиксированного IMU-вращения.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial, and Multimap SLAM",
+    "group": "SLAM",
+    "note": "Визуально-инерциальный SLAM с картами. Более широкая задача, не доказанный конкурент по времени на нашей платформе.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Direct Sparse Odometry",
+    "group": "Одометрия",
+    "note": "Прямая оптимизация фотометрической ошибки. Полезна как альтернативный источник визуальной геометрии.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "SVO: Fast Semi-Direct Monocular Visual Odometry",
+    "group": "Одометрия",
+    "note": "Полупрямой метод для быстрого движения камеры. Сопоставим по требованиям к вычислениям, но оценивает траекторию.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "LSD-SLAM: Large-Scale Direct Monocular SLAM",
+    "group": "SLAM",
+    "note": "Прямой SLAM с полуплотной геометрией. Служит контекстом ограничений монокулярного масштаба.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "USAC: A Universal Framework for Random Sample Consensus",
+    "group": "Робастность",
+    "note": "Общая архитектура робастного оценивания. В коде используется USAC_DEFAULT, это не название отдельной физической модели.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "MAGSAC: Marginalizing Sample Consensus",
+    "group": "Робастность",
+    "note": "Маргинализация масштаба шума при оценке модели. Возможная замена отбора, не устраняет смещение IMU автоматически.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "MAGSAC++, a Fast, Reliable and Accurate Robust Estimator",
+    "group": "Робастность",
+    "note": "Ускоренное робастное оценивание. Не следует приписывать его свойства конфигурации USAC_DEFAULT без проверки реализации.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Locally Optimized RANSAC",
+    "group": "Робастность",
+    "note": "Локальное уточнение гипотез. Объясняет пользу повторной оценки по инлаерам.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Matching with PROSAC - Progressive Sample Consensus",
+    "group": "Робастность",
+    "note": "Порядок выборок использует качество соответствий. Возможная оптимизация отбора, не центральный вклад.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Two-View Geometry Estimation Unaffected by a Dominant Plane",
+    "group": "Вырождения",
+    "note": "Проблема доминирующей плоскости при оценке двухвидовой геометрии. Обосновывает отдельную проверку вырожденных сцен.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "A flexible new technique for camera calibration",
+    "group": "Калибровка",
+    "note": "Калибровка камеры по плоскому шаблону. Ошибка intrinsics может имитировать проблему гироскопа.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Unified Temporal and Spatial Calibration for Multi-Sensor Systems",
+    "group": "Калибровка",
+    "note": "Совместная пространственная и временная калибровка. Необходима для отделения bias от рассинхронизации.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Observability-based Rules for Designing Consistent EKF SLAM Estimators",
+    "group": "Наблюдаемость",
+    "note": "Связь ненаблюдаемых направлений и согласованности фильтра. Предупреждает против излишней уверенности в слабой геометрии.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Nonlinear Complementary Filters on the Special Orthogonal Group",
+    "group": "SO(3)",
+    "note": "Коррекция ориентации на группе вращений. Теоретический контекст, но не доказательство сходимости нашего эвристического обновления.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Mid-Air: A Multi-Modal Dataset for Extremely Low Altitude Drone Flights",
+    "group": "Данные",
+    "note": "Синтетические полёты с эталонной геометрией. Подходит для внесения контролируемого bias, не заменяет натурную валидацию.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "The EuRoC micro aerial vehicle datasets",
+    "group": "Данные",
+    "note": "Реальные синхронизированные визуально-инерциальные записи. Следующая внешняя проверка после калибровки и адаптации загрузчика.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "The TUM VI Benchmark for Evaluating Visual-Inertial Odometry",
+    "group": "Данные",
+    "note": "Набор для оценки VIO с калибровкой. Полезен для проверки переноса за пределы Mid-Air.",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "A Tutorial on Quantitative Trajectory Evaluation for Visual(-Inertial) Odometry",
+    "group": "Оценка",
+    "note": "Принципы воспроизводимой оценки движения. Для направления используем угловую ошибку, а не ATE траектории.",
+    "match_score": 1.0,
+    "metadata": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            10
+          ]
+        ],
+        "date-time": "2026-11-10T17:58:13Z",
+        "timestamp": 1794333493039,
+        "version": "4.9.0"
+      },
+      "reference-count": 16,
+      "publisher": "IEEE",
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2018,
+            10
+          ]
+        ]
+      },
+      "DOI": "10.1109/iros.2018.8593941",
+      "type": "proceedings-article",
+      "created": {
+        "date-parts": [
+          [
+            2019,
+            1,
+            24
+          ]
+        ],
+        "date-time": "2019-01-24T02:33:30Z",
+        "timestamp": 1548297210000
+      },
+      "page": "7244-7251",
+      "source": "Crossref",
+      "is-referenced-by-count": 620,
+      "title": [
+        "A Tutorial on Quantitative Trajectory Evaluation for Visual(-Inertial) Odometry"
+      ],
+      "prefix": "10.1109",
+      "author": [
+        {
+          "given": "Zichao",
+          "family": "Zhang",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Davide",
+          "family": "Scaramuzza",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "reference": [
+        {
+          "key": "ref10",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TRO.2016.2597321"
+        },
+        {
+          "key": "ref11",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LRA.2018.2833152"
+        },
+        {
+          "key": "ref12",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1177/0278364910382802"
+        },
+        {
+          "key": "ref13",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/34.88573"
+        },
+        {
+          "key": "ref14",
+          "article-title": "Trajectory alignment and evaluation in SLAM: Horns method vs alignment on the manifold",
+          "author": "salas",
+          "year": "2015",
+          "journal-title": "Robotics Science and Systems Workshop The problem of mobile sensors"
+        },
+        {
+          "key": "ref15",
+          "author": "qin",
+          "year": "2017",
+          "journal-title": "VINS-Mono A robust and versatile monocular visual-inertial state estimator"
+        },
+        {
+          "key": "ref16",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1177/0278364915620033"
+        },
+        {
+          "key": "ref4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TRO.2016.2623335"
+        },
+        {
+          "key": "ref3",
+          "doi-asserted-by": "crossref",
+          "first-page": "1147",
+          "DOI": "10.1109/TRO.2015.2463671",
+          "article-title": "ORB-SLAM: a versatile and accurate monocular SLAM system",
+          "volume": "31",
+          "author": "mur-artal",
+          "year": "2015",
+          "journal-title": "IEEE Trans Robot"
+        },
+        {
+          "key": "ref6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s10514-009-9155-6"
+        },
+        {
+          "key": "ref5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS.2009.5354691"
+        },
+        {
+          "key": "ref8",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.15607/RSS.2014.X.001"
+        },
+        {
+          "key": "ref7",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/CVPR.2012.6248074"
+        },
+        {
+          "key": "ref2",
+          "first-page": "1",
+          "article-title": "Direct Sparse Odometry",
+          "volume": "pp",
+          "author": "engel",
+          "year": "2017",
+          "journal-title": "IEEE Trans Pattern Anal Machine Intell"
+        },
+        {
+          "key": "ref1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/IROS.2012.6385773"
+        },
+        {
+          "key": "ref9",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TRO.2011.2170332"
+        }
+      ],
+      "event": {
+        "name": "2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "location": "Madrid",
+        "start": {
+          "date-parts": [
+            [
+              2018,
+              10,
+              1
+            ]
+          ]
+        },
+        "end": {
+          "date-parts": [
+            [
+              2018,
+              10,
+              5
+            ]
+          ]
+        }
+      },
+      "container-title": [
+        "2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+      ],
+      "link": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx7/8574473/8593358/08593941.pdf?arnumber=8593941",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2020,
+            8,
+            24
+          ]
+        ],
+        "date-time": "2020-08-24T04:07:24Z",
+        "timestamp": 1598242044000
+      },
+      "score": 55.171757,
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/8593941/"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            2018,
+            10
+          ]
+        ]
+      },
+      "references-count": 16,
+      "URL": "https://doi.org/10.1109/iros.2018.8593941",
+      "published": {
+        "date-parts": [
+          [
+            2018,
+            10
+          ]
+        ]
+      }
+    },
+    "source": "https://api.crossref.org/works?rows=3&query.title=A%20Tutorial%20on%20Quantitative%20Trajectory%20Evaluation%20for%20Visual%28-Inertial%29%20Odometry"
+  }
+]
