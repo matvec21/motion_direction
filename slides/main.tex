@@ -63,93 +63,72 @@
 
 % ---------- 2. Задача ----------
 \begin{frame}{Куда движется робот?}{Задача}
-\lead{Сдвиги точек между кадрами складываются из поворота и движения.}
-\vspace{1pt}Поворот сдвигает все точки одинаково, движение --- тем сильнее, чем точка ближе.\par\vspace{2pt}
-\begin{notebox}{\color{navy}\bfseries Только по видео.} Пятиточечный метод: других датчиков не нужно, но при далёкой сцене движение путается с поворотом.\end{notebox}
-\begin{notebox}{\color{navy}\bfseries Визуально-инерциальная одометрия.} Надёжна, но требует настройки и тяжёлых вычислений.\end{notebox}
-\begin{notebox}{\color{navy}\bfseries Поворот от гироскопа.} Направление --- из линейной системы методом наименьших квадратов (МНК): просто и быстро.\end{notebox}
-\begin{softbox}\head{Вопрос работы}Насколько смещение гироскопа искажает направление и как его компенсировать?\end{softbox}
+\lead{Направление движения нужно знать в реальном времени}
+\vspace{1pt}Сдвиги точек между кадрами складываются из поворота и движения камеры: поворот сдвигает все точки одинаково, движение --- тем сильнее, чем точка ближе.\par\vspace{4pt}
+\begin{notebox}{\color{navy}\bfseries Только по видео.} Пятиточечный метод: других датчиков не нужно, но при далекой сцене движение путается с поворотом.\end{notebox}
+\begin{notebox}{\color{navy}\bfseries Визуально-инерциальная одометрия.} Надежна, но требует настройки и тяжелых вычислений.\end{notebox}
+\begin{notebox}{\color{navy}\bfseries Поворот от гироскопа.} Направление --- из линейной системы методом наименьших квадратов (МНК): просто и быстро. Его и рассматриваем.\end{notebox}
 \end{frame}
 
 % ---------- 3. Мотивация ----------
-\begin{frame}{Смещение гироскопа есть и меняется}{Мотивация}
-\centering\includegraphics[width=.64\linewidth]{gyro_bias}\par\vspace{2pt}
-{\footnotesize\color{muted}Неподвижный гироскоп: четыре записи по 30~с на общей оси времени}\par\vspace{4pt}
+\begin{frame}{У гироскопа есть смещение}{Проблема}
+\centering\includegraphics[width=.56\linewidth]{gyro_bias}\par\vspace{2pt}
+{\footnotesize\color{muted}Неподвижный гироскоп: четыре записи по 30~с на общей оси времени}\par\vspace{1pt}
 \begin{columns}[T]
 \column{.48\linewidth}\begin{notebox}\head{Не ноль}Длина среднего смещения в покое --- 0,57\,°/с.\end{notebox}
 \column{.48\linewidth}\begin{notebox}\head{Медленно меняется}По оси X --- с 0,32 до 0,21\,°/с за 23~мин.\end{notebox}
 \end{columns}
-\vspace{2pt}\raggedright Ошибка поворота $\norm b\,T$ целиком попадает в оценку направления.
+\begin{softbox}\raggedright Доверяя гироскопу, получаем ошибку поворота $\norm b\,T$ --- и она целиком переходит в ошибку направления.\end{softbox}
 \end{frame}
 
 % ---------- 4. Постановка ----------
 \begin{frame}{Смещение сдвигает найденное направление}{Постановка задачи}
 \centering\includegraphics[width=\linewidth]{problem}\par
-{\footnotesize\color{muted}Кадр Mid-Air, интервал 0,4~с. Смещение 2\,°/с уводит центр расхождения из $d$ в $\hat d$: ошибка 7,7°.}\par\vspace{6pt}
+{\footnotesize\color{muted}Кадр Mid-Air, интервал 0,4~с. Смещение 2\,°/с уводит центр расхождения точек из $d$ в $\hat d$: ошибка 7,7°.}\par\vspace{6pt}
 \raggedright
 \begin{softbox}
 \begin{tabular}{@{}l@{\quad}p{.8\linewidth}@{}}
 {\color{navy}\bfseries Дано} & $N$ отслеженных точек сцены: направления на них $x_i\to x'_i$ в двух кадрах; поворот гироскопа $R_g=\operatorname{Rot}(bT)\,R$\\[3pt]
 {\color{navy}\bfseries Найти} & направление движения $d$, $\norm d=1$\\[3pt]
 {\color{navy}\bfseries Критерий} & угловая ошибка $e=\arccos(\hat d^\top d)$\\[3pt]
-{\color{navy}\bfseries Вопрос} & как $e$ зависит от смещения $b$, интервала $T$ и сцены
+{\color{navy}\bfseries Вопрос} & от чего зависит $e$ и как ее уменьшить
 \end{tabular}
 \end{softbox}
 \end{frame}
 
-% ---------- 5. Метод: МНК и линейная модель ----------
-\begin{frame}{Направление и линейная модель ошибки}{Метод \textperiodcentered\ анализ}
-\lead{1\quad Направление: МНК при известном повороте}
-\vspace{1pt}Два положения камеры и точка сцены лежат в одной плоскости, поэтому $(Rx_i\times x'_i)^\top d=0$.\par
-\begin{softbox}\centering $Ad=0,\quad A_{i,:}=(Rx_i\times x'_i)^\top\qquad\Rightarrow\qquad \hat d=\arg\min_{\norm d=1}\norm{A_gd}^2$\par\vspace{3pt}
-{\small Лагранж: $A_g^\top A_g\,d=\lambda d,\ \norm{A_gd}^2=\lambda\ \Rightarrow\ \hat d$ --- собств. вектор при мин. $\lambda$}\end{softbox}
-{\footnotesize\color{muted}Решение в явном виде, без итераций и начального приближения.\par}
-\vspace{6pt}
-\lead{2\quad Линейная модель: как смещение сдвигает оценку}
-\vspace{1pt}Малая ошибка поворота $v=bT$ слегка меняет матрицу: $A_g=A+\Delta A$. Собственный вектор сдвигается по формуле теории возмущений:\par
-\begin{softbox}\centering $\hat d-d\approx-(A^\top A)^+A^\top\Delta A\,d=-A^+Jv=Sv,\qquad (Jv)_i=d^\top\big[(v\times Rx_i)\times x'_i\big]$\par\vspace{3pt}
-{\small $Sv\perp d$ $\;\Rightarrow\;$ прогноз ошибки $\hat e_{\mathrm{lin}}=\norm{Sv}\approx e$}\end{softbox}
-{\footnotesize\color{muted}$S$ --- матрица $3\times3$, зависит только от сцены. Точна, но нужны точки конкретной сцены.\par}
-\end{frame}
-
-% ---------- 6. Метод: оценка и вывод ----------
-\begin{frame}{Оценка ошибки по расстоянию и скорости}{Метод \textperiodcentered\ анализ}
-\lead{Порядок величин в линейной модели}
-\vspace{1pt}Строки $A$ --- сдвиги точек от движения, порядка $VT/D$; невязки $Jv$ --- порядка $\norm v=\norm b\,T$.\par
-\begin{softbox}\centering
-$e\approx\norm{Sv}\sim\dfrac{\text{ложный сдвиг}}{\text{сдвиг от движения}}=\dfrac{\norm b\,T}{VT/D}=\norm b\,\dfrac DV$\par\vspace{4pt}
-$\Rightarrow\quad \hat e_\tau=\kappa\,\norm b\,\tau,\qquad \tau\approx\dfrac DV,\qquad \kappa\approx0{,}8$\end{softbox}
-{\footnotesize\color{muted}Пример: $D=20$~м, $V=4$~м/с, 0,5\,°/с $\Rightarrow$ $0{,}8\cdot0{,}5\cdot5=2^\circ$. Достаточно расстояния и скорости --- удобно для выбора гироскопа.\par}
+% ---------- 5. Математика ----------
+\begin{frame}{МНК и линейная модель ошибки}{Математика}
+\lead{1\quad Направление при известном повороте}
+\vspace{1pt}Два положения камеры и точка сцены лежат в одной плоскости: $(Rx_i\times x'_i)^\top d=0$.\par
+\begin{softbox}\centering $\hat d=\arg\min_{\norm d=1}\norm{A_gd}^2,\ \ A_{g,i}=(R_gx_i\times x'_i)^\top$\par\vspace{2pt}{\small$\Rightarrow$ $\hat d$ --- собственный вектор $A_g^\top A_g$ при наименьшем $\lambda$}\end{softbox}
+{\footnotesize\color{muted}Решение в явном виде, без итераций.\par}
 \vspace{8pt}
-\lead{Что следует из анализа}
-\vspace{2pt}
-\begin{columns}[T]
-\column{.31\linewidth}\begin{notebox}\raggedright\head{$T$ сокращается}Короткий интервал не помогает.\end{notebox}
-\column{.31\linewidth}\begin{notebox}\raggedright\head{$\tau$ задано}Сцену и скорость не выбираем.\end{notebox}
-\column{.31\linewidth}\begin{notebox}\raggedright\head{Остается $b$}Оценить его и вычесть (слайд~11).\end{notebox}
-\end{columns}
+\lead{2\quad Как смещение сдвигает оценку}
+\vspace{1pt}Малая ошибка поворота $v=bT$ слегка меняет матрицу, $A_g=A+\Delta A$, и собственный вектор сдвигается (теория возмущений):\par
+\begin{softbox}\centering $\hat d-d\approx-A^+Jv=Sv,\qquad (Jv)_i=d^\top\big[(v\times Rx_i)\times x'_i\big],\qquad e\approx\norm{Sv}$\end{softbox}
+{\footnotesize\color{muted}$S$ --- матрица $3\times3$, зависит только от сцены. Точный прогноз, но нужны точки конкретной сцены.\par}
 \end{frame}
 
-% ---------- 6. Протокол ----------
-\begin{frame}{Экспериментальная постановка}{Протокол}
-\lead{Mid-Air: симулятор, истинные поворот и направление известны}
-\vspace{2pt}14 траекторий \textperiodcentered\ 17\,828 пар кадров \textperiodcentered\ $T$ = 0,2; 0,4; 0,8~с\par
-Смещение $0$--2\,°/с со случайной осью добавляется к истинному повороту\par\vspace{6pt}
-\begin{columns}[T]
-\column{.48\linewidth}\begin{notebox}\head{МНК + гироскоп}Поворот с ошибкой $bT$, все отслеженные точки.\end{notebox}
-\column{.48\linewidth}\begin{notebox}\head{Только камера}Пятиточечный метод: поворот оценивается сам.\end{notebox}
-\end{columns}
+% ---------- 6. Анализ ----------
+\begin{frame}{Закон ошибки}{Анализ}
+\lead{Порядок величин в линейной модели}
+\vspace{1pt}Строки $A$ --- сдвиги точек от движения $\sim VT/D$, невязки $Jv\sim\norm b\,T$:\par
+\begin{softbox}\centering
+$e\sim\dfrac{\text{ложный сдвиг}}{\text{сдвиг от движения}}=\dfrac{\norm b\,T}{VT/D}=\norm b\,\dfrac DV$\end{softbox}
+\vspace{4pt}
+\lead{Три вывода}
+\begin{notebox}\raggedright
+{\color{navy}\bfseries Растет со смещением} гироскопа.\par\vspace{2pt}
+{\color{navy}\bfseries Растет с $D/V$:} далекая сцена и медленное движение хуже.\par\vspace{2pt}
+{\color{navy}\bfseries Интервал $T$ сокращается:} короткий интервал не спасает.
+\end{notebox}
 \vspace{2pt}
-\begin{softbox}{\color{navy}\bfseries Метрика:} медиана угловой ошибки направления $e$\end{softbox}
-\vspace{6pt}
-\lead{Реальные данные}
-\vspace{2pt}4 записи неподвижного гироскопа по 30~с \textperiodcentered\ 292 пары кадров натурной записи (без эталона)\par\vspace{6pt}
-\lead{Проверка компенсации}
-\vspace{2pt}20~мин Mid-Air подряд; смещение начинается с 0,57\,°/с и случайно дрейфует
+\begin{softbox}\head{Выбор гироскопа в уме}$e\approx0{,}8\,\norm b\,D/V$: при $D=20$~м, $V=4$~м/с для ошибки до 1° нужно смещение не больше 0,25\,°/с.\end{softbox}
 \end{frame}
 
 % ---------- 7. Интервал ----------
-\begin{frame}{Короткий интервал почти не помогает}{Результаты}
+\begin{frame}{Короткий интервал почти не помогает}{Эксперимент \textperiodcentered\ интервал}
+{\footnotesize\color{muted}Mid-Air: 14 траекторий, 17\,828 пар кадров; смещение добавлено к истинному повороту.\par}\vspace{3pt}
 \centering\includegraphics[width=.74\linewidth]{frame_interval}\par\vspace{4pt}
 \begin{columns}[T]
 \column{.31\linewidth}\begin{softbox}\stat{Интервал}{0,8 → 0,2 с}\end{softbox}
@@ -160,19 +139,18 @@ $\Rightarrow\quad \hat e_\tau=\kappa\,\norm b\,\tau,\qquad \tau\approx\dfrac DV,
 \end{frame}
 
 % ---------- 8. Сцена ----------
-\begin{frame}{Ошибка растёт с расстоянием к скорости}{Результаты}
+\begin{frame}{Ошибка растёт с расстоянием к скорости}{Эксперимент \textperiodcentered\ сцена}
 \centering\includegraphics[width=.74\linewidth]{scene_distance}\par\vspace{2pt}
 {\footnotesize\color{muted}$T$ = 0,4~с, смещение 0,5\,°/с; точки --- медианы пяти групп по $\tau$}\par\vspace{4pt}
-\raggedright{\color{navy}\bfseries Отклонение прогноза на отдельной паре кадров}\par\vspace{2pt}
+\raggedright
 \begin{columns}[T]
-\column{.31\linewidth}\begin{softbox}\stat{Линейная модель}{14,5\%}\end{softbox}
-\column{.31\linewidth}\begin{softbox}\stat{Оценка $\kappa\norm b\tau$}{39\%}\end{softbox}
-\column{.31\linewidth}\begin{softbox}\stat{Одно число без сцены}{45\%}\end{softbox}
+\column{.48\linewidth}\begin{softbox}\stat{Закон: константа $e/(\norm b\,\tau)$}{$\approx$ 0,8}{\footnotesize 0,78–0,83 на разных траекториях\par}\end{softbox}
+\column{.48\linewidth}\begin{softbox}\stat{Линейная модель: отклонение на паре}{14,5\%}{\footnotesize 7–13\% при смещении от 0,5\,°/с\par}\end{softbox}
 \end{columns}
 \end{frame}
 
 % ---------- 9. Главный результат ----------
-\begin{frame}{Реальный гироскоп хуже камеры}{Главный результат}
+\begin{frame}{Реальный гироскоп хуже камеры}{Эксперимент \textperiodcentered\ сравнение с камерой}
 \centering\includegraphics[width=.74\linewidth]{camera_comparison}\par\vspace{4pt}
 \raggedright
 \begin{columns}[T]
@@ -182,66 +160,42 @@ $\Rightarrow\quad \hat e_\tau=\kappa\,\norm b\,\tau,\qquad \tau\approx\dfrac DV,
 \vspace{2pt}{\footnotesize\color{muted}Mid-Air, 5\,974 пары, $T$ = 0,4~с. С отбором выбросов RANSAC граница та же.\par}
 \end{frame}
 
-% ---------- 10. Компенсация ----------
-\begin{frame}{Компенсация смещения по изображению}{Решение}
-\begin{notebox}Ошибка $\propto\norm b\,\tau$ $\Rightarrow$ вычитаем оценку смещения. Оно меняется медленно: усредняем шумные, но \textbf{несмещенные} измерения.\end{notebox}
-\begin{softbox}\centering $R_gR_v^\top\approx\operatorname{Rot}(bT)\ \xrightarrow{\text{усреднение за }\tau_b}\ \hat b,\qquad R_c=\operatorname{Rot}(-\hat bT)\,R_g\ \to\ \text{МНК}$\par\vspace{2pt}
-{\footnotesize $R_v$ --- поворот только по изображению (пятиточечный метод)}\end{softbox}
-\begin{columns}[c]
-\column{.6\linewidth}\centering\includegraphics[width=\linewidth]{compensation}
-\column{.36\linewidth}
-\begin{softbox}\stat{Медиана ошибки}{↓ в 6–17 раз}\end{softbox}
-\begin{softbox}\stat{Умеренный дрейф}{1,79° → 0,20°}\end{softbox}
+% ---------- 10. Решение ----------
+\begin{frame}{Компенсация смещения}{Решение}
+\lead{Из чего следует}
+\begin{notebox}\raggedright
+Интервал $T$ не помогает, сцену и скорость не выбираем $\Rightarrow$ остается уменьшить \textbf{само смещение}: в законе вместо $b$ окажется остаток $b-\hat b$.\par\vspace{3pt}
+Смещение меняется медленно (слайд~3) $\Rightarrow$ его можно оценить, усредняя шумные, но \textbf{несмещенные} измерения.
+\end{notebox}
+\vspace{6pt}
+\lead{Как}
+\begin{softbox}\centering
+$R_v$ --- поворот только по изображению (пятиточечный метод), шумный, но без смещения\par\vspace{5pt}
+$R_gR_v^\top\approx\operatorname{Rot}(bT)\ \xrightarrow{\text{усреднение за }T_b}\ \hat b,\qquad R_c=\operatorname{Rot}(-\hat bT)\,R_g\ \to\ \text{МНК}$\end{softbox}
+{\footnotesize\color{muted}Больше $T_b$ --- меньше шум оценки, но медленнее она следит за дрейфом.\par}
+\end{frame}
+
+% ---------- 11. Оно работает ----------
+\begin{frame}{Компенсация работает}{Проверка решения}
+{\footnotesize\color{muted}20~мин Mid-Air подряд; смещение начинается с 0,57\,°/с, как у реального гироскопа, и случайно дрейфует.\par}\vspace{3pt}
+\centering\includegraphics[width=.6\linewidth]{compensation}\par\vspace{4pt}
+\begin{columns}[T]
+\column{.31\linewidth}\begin{softbox}\stat{Смещение}{↓ на порядок}\end{softbox}
+\column{.31\linewidth}\begin{softbox}\stat{Медиана ошибки}{↓ в 6–17 раз}\end{softbox}
+\column{.31\linewidth}\begin{softbox}\stat{Умеренный дрейф}{1,79° → 0,20°}\end{softbox}
 \end{columns}
 \end{frame}
 
-% ---------- 11. Выводы ----------
-\begin{frame}{Выводы и ограничения}{Заключение}
-\begin{notebox}\head{Модель ошибки}Ошибка $\propto$ смещение $\times$ расстояние / скорость и почти не зависит от интервала; линейная модель предсказывает её с отклонением 14,5\%.\end{notebox}
-\begin{notebox}\head{Выбор гироскопа}Оценка $\kappa\norm b\tau$ считается в уме: при $\tau=5$~с для ошибки до 1° нужно смещение не больше 0,25\,°/с.\end{notebox}
-\begin{notebox}\head{Компенсация}Без неё гироскоп проигрывает камере уже при 0,1\,°/с; с ней ошибка меньше в 6--17 раз.\end{notebox}
-\begin{softbox}\head{Ограничения и дальнейшая работа}Проверить на натурных записях с эталоном направления и с отбором точек без истинного поворота.\end{softbox}
+% ---------- 8. Результаты работы ----------
+\begin{frame}{Результаты работы}{Итоги}
+\begin{notebox}\raggedright
+{\color{navy}\bfseries Теория.} Линейная модель ошибки и закон $e\sim\norm b\,D/V$: интервал между кадрами не помогает.\par\vspace{4pt}
+{\color{navy}\bfseries Mid-Air.} Модель предсказывает ошибку с отклонением 14,5\%; интервал вчетверо короче --- ошибка лишь на 28\% меньше.\par\vspace{4pt}
+{\color{navy}\bfseries Реальный гироскоп.} 0,57\,°/с, а хуже камеры он уже при 0,1\,°/с; на натурной записи 6,6° (модель --- 6,2°).\par\vspace{4pt}
+{\color{navy}\bfseries Решение.} Компенсация смещения по изображению уменьшает ошибку в 6--17 раз.
+\end{notebox}
+\begin{softbox}{\color{navy}\bfseries Дальше:} натурные записи с эталоном направления.\par{\footnotesize\color{muted}Код и данные: github.com/matvec21/motion\_direction}\end{softbox}
 \vfill{\centering\color{navy}\bfseries Спасибо за внимание!\par}
-\end{frame}
-
-% ---------- Приложение ----------
-\appxtrue
-\begin{frame}{Точность прогноза при разном смещении}{Приложение \textperiodcentered\ модель}
-\lead{Медиана относительного отклонения $|\hat e-e|/e$, \%}
-\vspace{8pt}\centering
-\begin{tabular}{lrrrrrr}
-\toprule
-Смещение, $^\circ$/с & 0,1 & 0,25 & 0,5 & 1 & 2 & Все\\
-\midrule
-Одно число без сцены & 52,6 & 45,8 & 43,6 & 42,4 & 42,3 & 45,2\\
-Оценка $\kappa\norm b\tau$ & 50,2 & 40,4 & 37,0 & 35,6 & 34,4 & 39,2\\
-Линейная модель & 43,8 & 22,4 & 12,5 & 8,1 & 7,1 & \textbf{14,5}\\
-\bottomrule
-\end{tabular}\par\vspace{10pt}
-\raggedright
-\begin{softbox}Линейная модель точнее при каждом смещении и на каждой из 14 траекторий. При малом смещении растёт вклад ошибок отслеживания точек. $\kappa$ = 0,78–0,83 подобран на остальных траекториях.\end{softbox}
-\end{frame}
-
-\begin{frame}{Компенсация при разной скорости дрейфа}{Приложение \textperiodcentered\ компенсация}
-\lead{Обновление оценки смещения на каждой паре}
-\begin{softbox}\centering $\hat b\leftarrow\hat b-\alpha\,\dfrac{\operatorname{Rot}^{-1}(R_vR_c^\top)}{T},\qquad R_c=\operatorname{Rot}(-\hat bT)\,R_g,\qquad \alpha=1-e^{-\Delta/\tau_b}$\end{softbox}
-{\footnotesize\color{muted}$R_v$ --- поворот пятиточечным методом; $\operatorname{Rot}^{-1}$ --- ось поворота, умноженная на угол. Обновление, если точек не меньше 40 и расхождение не больше 2°.\par}
-\vspace{8pt}
-\lead{Ошибка направления, градусы}
-\vspace{4pt}\centering
-\begin{tabular}{ccrrrr}
-\toprule
-Дрейф $q$, $^\circ/(\text{с}\sqrt{\text{с}})$ & $\tau_b$, с & \multicolumn{2}{c}{Медиана} & \multicolumn{2}{c}{90-й процентиль}\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
- & & до & после & до & после\\
-\midrule
-0     & 50 & 0,96 & 0,15 & 2,71 & 0,50\\
-0,002 & 50 & 0,98 & 0,15 & 2,60 & 0,52\\
-0,02  & 5  & 1,79 & 0,20 & 4,85 & 0,63\\
-0,06  & 2  & 4,68 & 0,28 & 15,79 & 0,83\\
-\bottomrule
-\end{tabular}\par\vspace{4pt}
-{\footnotesize\color{muted}Три реализации дрейфа на уровень, без первой минуты.\par}
 \end{frame}
 
 \end{document}

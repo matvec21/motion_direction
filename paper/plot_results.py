@@ -175,21 +175,21 @@ def scene(z):
     data = z[(z["T"] == .4) & (z.bias == .5)]
     groups = data.groupby(pd.qcut(data.tau, 5), observed=True)
     s = groups[["tau", "lsq", "lin", "rule"]].median()
-    print("Scene quintiles:", s.assign(n=groups.size()).to_string())
+    q1, q3 = groups.lsq.quantile(.25), groups.lsq.quantile(.75)
+    print("Scene quintiles:", s.assign(n=groups.size(), q1=q1.values, q3=q3.values).to_string())
     fig, ax = axes()
     x = s.tau.to_numpy()
-    ax.plot(x, s.lsq, "o-", color=ORANGE, label="Измеренная ошибка")
-    ax.plot(x, s.lin, "s:", color=BLUE, label="Линейная модель")
-    ax.plot(x, s.rule, "^--", color=GRAY, label=r"Оценка 0,8 · смещение · $\tau$")
-    ax.set(xlabel=r"Расстояние до сцены / скорость, с",
+    ax.plot(x, s.lin, "-", color=BLUE, lw=1.4)
+    ax.plot(x, s.lsq, "o", color=ORANGE, ms=5, zorder=3)
+    ax.text(x[-1] + .1, s.lin.iloc[-1] - .08, "прогноз\nпо точкам\nсцены (2),\nбез подгонки", color=BLUE, fontsize=8, va="top")
+    ax.text(x[0] - .15, s.lsq.iloc[0] + .02, "измерено", color=ORANGE, fontsize=8.5, ha="right", va="center")
+    ax.set(xlabel=r"Расстояние до сцены / скорость $\tau$, с",
            ylabel="Ошибка направления, °",
-           xlim=(0, 6.7), ylim=(0, 2.8), xticks=np.arange(0, 7),
-           yticks=np.arange(0, 2.6, .5))
-    ax.legend(loc="upper left")
-    ax.text(.02, .04, "← сцена близко, движение быстрое", transform=ax.transAxes,
-            fontsize=8, color="#555555")
-    ax.text(.98, .04, "сцена далеко, движение медленное →", transform=ax.transAxes,
-            fontsize=8, color="#555555", ha="right")
+           xlim=(0, 6.9), ylim=(0, 2.5), xticks=np.arange(0, 7), yticks=np.arange(0, 2.6, .5))
+    ax.text(.99, .04, "сцена далеко, движение медленное →", transform=ax.transAxes,
+            fontsize=8, color="#666666", ha="right")
+    ax.text(.17, .04, "← сцена близко,\n    движение быстрое", transform=ax.transAxes,
+            fontsize=8, color="#666666")
     finish(fig, "scene_distance")
 
 
@@ -228,15 +228,22 @@ def compensation(q=.02, seed=0, window=150):
     roll = lambda v: v.rolling(window, center=True, min_periods=window // 3).median()
     from matplotlib.ticker import FuncFormatter
     fmt = FuncFormatter(lambda v, _: ru(v))
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(4.5, 2.9), sharex=True, layout="constrained",
-                                 gridspec_kw=dict(height_ratios=[1, 1.7]))
-    a1.plot(t, g.bias_true, color=GRAY, lw=1.2)
-    a1.set(ylabel="Смещение\nгироскопа, °/с", ylim=(0, 1.7), yticks=[0, .5, 1, 1.5])
-    a2.plot(t, roll(g.B), color=ORANGE, label="без компенсации")
-    a2.plot(t, roll(g[col]), color=BLUE, label="с компенсацией")
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(4.5, 3.0), sharex=True, layout="constrained",
+                                 gridspec_kw=dict(height_ratios=[1, 1.4]))
+    err = "bias_err_" + col
+    a1.plot(t, roll(g.bias_true), color=ORANGE)
+    a1.plot(t, roll(g[err]), color=BLUE)
+    a1.set(ylabel="Смещение\nгироскопа, °/с", ylim=(0, 1.75), yticks=[0, .5, 1, 1.5])
+    a1.text(.3, 1.25, "без компенсации", color=ORANGE, fontsize=8.5)
+    a1.text(3, .28, "с компенсацией: остаток $\\|b-\\hat b\\|$", color=BLUE, fontsize=8.5)
+    a2.plot(t, roll(g.B), color=ORANGE)
+    a2.plot(t, roll(g[col]), color=BLUE)
     a2.set(xlabel="Время, мин", ylabel="Ошибка\nнаправления, °", xlim=(0, 20),
            ylim=(0, None), xticks=np.arange(0, 21, 5))
-    a2.legend(loc="upper left", ncols=2)
+    mb, mc = g.B.median(), g[col].median()
+    a2.set_ylim(0, 7.2)
+    a2.text(.3, 6.3, f"без компенсации: медиана {ru(round(mb, 1))}°", color=ORANGE, fontsize=8.5)
+    a2.text(.3, 5.3, f"с компенсацией: медиана {ru(round(mc, 1))}°", color=BLUE, fontsize=8.5)
     for a in (a1, a2):
         a.xaxis.set_major_formatter(fmt); a.yaxis.set_major_formatter(fmt)
     print("Compensation figure:", col, g.B.median(), g[col].median())

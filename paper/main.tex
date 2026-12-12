@@ -23,6 +23,11 @@
 \makeatother
 \newcommand{\rate}{^{\circ}\!/\text{с}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
+% keep figures among the text: a page of floats only when they nearly fill it
+\renewcommand{\floatpagefraction}{.85}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.6}
+\renewcommand{\textfraction}{.1}
 \newcommand{\paperfigure}[3]{%
   \begin{figure}[!htbp]
     \centering
