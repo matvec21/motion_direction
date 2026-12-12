@@ -173,11 +173,7 @@ cython_debug/
 # PyPI configuration file
 .pypirc
 
-# experiment outputs derived from non-public recordings
-code/results/dump_*.csv
-code/results/.effective_config.json
-
-# LaTeX build products and visual QA previews
+# LaTeX build products and scratch copies
 *.aux
 *.bbl
 *.blg
@@ -186,3 +182,10 @@ code/results/.effective_config.json
 *.out
 *.toc
 tmp/
+
+# large experiment caches; regenerate with code/experiments (see code/README.md)
+code/results/tracks/
+code/results/midair_windows/*.pkl
+
+# work code: never public
+code/vio/

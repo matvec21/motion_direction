@@ -1,11 +1,34 @@
 \documentclass{article}
 \PassOptionsToPackage{numbers,sort,compress}{natbib}
 \usepackage[preprint]{neurips_2025}
-\usepackage[T2A]{fontenc}
+\usepackage{tempora}% Times-like font with Cyrillic (the template's Times has none)
+\usepackage[T1,T2A]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[russian,english]{babel}
+\usepackage[english,russian]{babel}
 \usepackage{amsmath,amssymb,graphicx,booktabs,hyperref,url}
 \usepackage{microtype}
 \usepackage{xurl}
 \selectlanguage{russian}
+% the template hard-codes the English heading "Abstract"
+\renewenvironment{abstract}{\vskip 0.075in\centerline{\large\bf Аннотация}\vspace{0.5ex}\begin{quote}}{\par\end{quote}\vskip 1ex}
+\urlstyle{same}
+\hypersetup{hidelinks,pdfauthor={Матвей Глазунов},
+  pdftitle={Влияние смещения гироскопа на оценку направления движения камеры}}
+\setlength{\bibsep}{1pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\makeatletter
+\renewcommand{\@notice}{}
+\makeatother
+\newcommand{\rate}{^{\circ}\!/\text{с}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\paperfigure}[3]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.82\linewidth]{figures/#1.pdf}
+    \caption{#2}\label{#3}
+  \end{figure}}
+\makeatletter
+\makeatother
 \input{content}

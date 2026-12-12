@@ -1,43 +1,40 @@
-# Эксперименты текущей статьи
+# Код статьи
 
-## Быстрый воспроизводимый пакет
+Собственная минимальная реализация. В коде методы обозначены буквами:
 
-Из корня репозитория:
+- **A** — только по изображениям: пятиточечный метод (существенная матрица);
+- **B** — МНК с поворотом от гироскопа (формула (1) статьи);
+- **C** — то же с компенсацией смещения гироскопа (раздел 3.4).
+
+| Файл | Что делает |
+|---|---|
+| `gyrodir/geometry.py` | повороты, методы A и B, линейная модель ошибки `linear_sensitivity` — формула (2) |
+| `gyrodir/correction.py` | метод C: оценка смещения по повороту из изображения |
+| `gyrodir/tracking.py` | отслеживание точек: Ши–Томази и Лукас–Канаде с проверкой обратного хода |
+| `gyrodir/midair.py` | загрузка Mid-Air: изображения и эталон из `sensor_records.hdf5` |
+| `experiments/midair_tracks.py` | треки всех траекторий Mid-Air (кэш) |
+| `experiments/exp_midair.py` | `windows`: ошибки методов A и B при заданном смещении (рис. 3–5); `drift`: 20-минутная последовательность с дрейфующим смещением, методы B и C (рис. 6) |
+| `experiments/example_frame.py` | пара кадров для рисунка постановки задачи (рис. 2) |
+| `experiments/exp_real_gyro.py` | реальный гироскоп: смещение в покое (рис. 1) |
+| `experiments/exp_real_flight.py` | натурная запись: расхождение методов B и A и его прогноз моделью (разд. 5.1) |
+| `../paper/plot_results.py` | все рисунки статьи и числа из текста по сохранённым результатам |
+| `fetch_literature.py`, `build_bibliography.py` | метаданные и BibTeX для обзора литературы |
+
+## Запуск
+
+Для рисунков и чисел статьи достаточно последней команды: она читает готовые результаты из `code/results/`. Первые четыре команды заново обрабатывают Mid-Air.
 
 ```powershell
-python code/run_quick.py
-python -m pytest -q code/tests
+pip install -r code/requirements.txt
+python code/experiments/midair_tracks.py E:/midair --jobs 4
+python code/experiments/exp_midair.py windows E:/midair --jobs 4
+python code/experiments/exp_midair.py drift
+python code/experiments/example_frame.py --midair E:/midair
+python paper/plot_results.py
 ```
 
-Нужны Python, numpy, opencv-python, pandas, matplotlib и pytest. `quick_experiment.py` считает 600 оценок существующим решателем на случайных 3D-точках. `learning_curve.py` считает адаптацию на 10 потоках, сохраняя точки обучения и независимой проверки раздельно. `plot_quick.py` читает CSV/JSON и строит изображения, не запускает оцениватель. Главный `run_quick.py` вызывает эти модули последовательно.
+`E:/midair` — папка Mid-Air с `Kite_training/sunny` и `PLE_training/fall` (изображения `color_left` и `sensor_records.hdf5`). Треки занимают около минуты на траекторию, оконный эксперимент — около 4 минут на траекторию, дрейф — около 10 минут.
 
-Числа: `results/quick/`. Иллюстрации: `../paper/figures/`. В `manifest.json` указаны версии библиотек, seed-протокол и SHA256 решателя/архивной сводки. Для копирования исходной сводки нужен соседний `../speedcode20/vio_hybrid/results/midair_summary.json`; её локальная копия уже включена в результаты.
+В git хранятся только результаты, нужные для рисунков. Кэш треков (`results/tracks/`) и промежуточные файлы `results/midair_windows/*.pkl`, нужные для `drift`, создаются заново первыми двумя командами.
 
-## Полный прогон Mid-Air
-
-Существующий `bias_experiment.py` сохраняет кадровые CSV для 26 конфигураций: 15 вариантов амплитуды, 3 оси, 6 окон, 2 визуальных контроля. Пример:
-
-```powershell
-python code/bias_experiment.py --midair E:/midair --out code/results/bias --jobs 4
-```
-
-**Этот запуск в текущей работе не выполнялся.** Проверяйте `--runs` и `--trajectories` перед длительным запуском. Скрипт пропускает существующие CSV; при изменении кода или параметров используйте новую выходную папку. Прогоны для измерения скорости на Pi должны выполняться последовательно с контролем температуры. Анализатор `analyze_bias.py`, упоминаемый в исходной документации скрипта, пока отсутствует. Нельзя считать эту команду готовым полным протоколом cross-validation: сетку и разбиения нужно добавить по статье.
-
-## Сборка документов
-
-```powershell
-cd paper
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-bibtex main
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-cd ../slides
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error one_slide.tex
-```
-
-Статья сохраняет исходный шаблон NeurIPS. Слайды — редактируемый LaTeX Beamer, как в исходном репозитории. `build_bibliography.py` собирает краткий обзор и BibTeX из курируемых записей. `fetch_literature.py` — отдельная попытка сверки Crossref, её ответы не являются источником численных результатов.
-
-## Ограничения
-
-Архивные Mid-Air числа условны на валидности каждого метода, а кадровых Mid-Air CSV здесь нет. Нужен пересчёт на общих кадрах. Синтетика не включает реалистичный трекинг, динамические объекты, rolling shutter или натурную вибрацию. Кривая адаптации использует тестовые настройки и точки без пиксельного шума. Исторический эксперимент по задержке находится в `archive/delay_filter/` и не обосновывает новую статью.
+Натурные записи в репозиторий не входят: `exp_real_gyro.py` и `exp_real_flight.py` принимают пути к ним аргументами, а их агрегированные результаты лежат в `results/`.

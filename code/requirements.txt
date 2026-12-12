@@ -1,5 +1,5 @@
 numpy
 pandas
-opencv-python
 matplotlib
-pytest
+opencv-python
+h5py
